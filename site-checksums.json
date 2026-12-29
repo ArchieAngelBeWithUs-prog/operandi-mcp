@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "https://api.operandi.cc/mcp/server-card": "cf65b90388605d4e84e8fb7269e3626a88b678adfb037ba467eaeb93347b0801",
+    "https://operandi.cc/.well-known/agent-skills/operandi-manuals/SKILL.md": "aaccdd62938d81909dc484da5e35681f743c11da8adf0e88678f1ee6c770839c",
+    "https://operandi.cc/.well-known/agent-skills/operandi-manuals/skill.zip": "531878c8fb79633cc5992cb066f8dd4e9df67ec63a5d1c228ca016f7f08de384",
+    "https://operandi.cc/.well-known/ai-catalog.json": "9e5a59fc86e5f63f16b03ebb0c76fa415dce2b0c16a0b2844c1312025ef6b4d8",
+    "https://operandi.cc/.well-known/operandi.json": "d6c5054c320e21beaf6edbb54b971bc981408fe086e285a6511a66849889482b",
+    "https://operandi.cc/docs/agents/mcp.json": "f7dac35db0833a70685fcb598de8d92d9833b8dc934e869b27c5e0e37a1ee928",
+    "https://operandi.cc/library/directory.json": "49fe4e4ac10b1930de3bacdc2dbd09142d9edfbc5a72e1cb16e46ec88f1e144a",
+    "https://operandi.cc/library/packages.json": "7d0268af8da346c5e5c92b23f5863198ddf83eeb6cb1687cea0dcc2e92ceec55",
+    "https://operandi.cc/library/records.json": "ecb29ef80fc59e3ee784ad4129c2933ccf7392f52894c61deba68d0b3471912c",
+    "https://operandi.cc/openapi.json": "cfebfbbe3fdf414d0d68de15908fcb345ca892d2a8d449a255d35543b2786090"
+  },
+  "snapshot": "appliance-r39"
+}

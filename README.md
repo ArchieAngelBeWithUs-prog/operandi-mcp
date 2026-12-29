@@ -4,6 +4,24 @@ Find a manual by model or product number. Get manufacturer links and available m
 
 [Search manuals](https://operandi.cc/library/) · [Agent setup](https://operandi.cc/docs/agents/) · [OpenAPI](https://operandi.cc/openapi.json) · [File index](https://api.operandi.cc/library/packages.json) · [Manual feed](https://operandi.cc/library/feed.xml)
 
+## Use the hosted reader
+
+Paste `https://api.operandi.cc/mcp` into a client that supports MCP over Streamable HTTP. No key or installation is required. Only send public model information. Never send serial numbers or private details.
+
+```sh
+codex mcp add operandi --url https://api.operandi.cc/mcp
+```
+
+For VS Code, merge [the HTTP server configuration](examples/mcp.json) into your workspace's `.vscode/mcp.json`. Review the endpoint before enabling it.
+
+- Try `lookup_manual` with model `EW6T5137AG` and product number `913148508`.
+- Choose the applicable archive SHA-256 from the response. Call `find_manual_pages` for `Outdoor`. Pass the same identifiers and digest to `read_manual_page` on pages 15 and 16.
+- For clients without MCP, open [the Markdown model page](https://operandi.cc/library/model/EW6T5137AG.md). Each edition links to the original `manual.json` bytes and an archive containing the images. Verify each file against the correct digest in the [JSON index](https://api.operandi.cc/library/records.json) or [archive index](https://api.operandi.cc/library/packages.json).
+
+Discovery links include the [AI catalogue](https://operandi.cc/.well-known/ai-catalog.json), [MCP server card](https://api.operandi.cc/mcp/server-card), [portable agent skill](https://operandi.cc/.well-known/agent-skills/operandi-manuals/skill.zip) and [security reporting policy](https://operandi.cc/docs/security/).
+
+The hosted deployment and connection kit are version 2.1.0. The Python stdio client remains 2.0.0. Both provide the same three tools.
+
 ## Try a model without installing the server
 
 Use the full model code or nine-digit product number (PNC) on an appliance label. The [AEG GU8200A2SNW dishwasher](https://operandi.cc/library/model/GU8200A2SNW/) has PNC 911484022. [Open its JSON record](https://api.operandi.cc/library/model/GU8200A2SNW.json) or try any of these commands from the repository. No account or API key is required.
@@ -16,7 +34,7 @@ node lookup_manual.mjs GU8200A2SNW
 
 The [Python](https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp/blob/main/lookup_manual.py) and [Node.js 18+](https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp/blob/main/lookup_manual.mjs) examples make one GET request each. Both support `--pnc`. Neither saves a file.
 
-## Connect an MCP host
+## Run the stdio reader locally
 
 Use Python 3.10+ and an MCP host that supports stdio. With [uv](https://docs.astral.sh/uv/), add this entry to your host and restart it.
 
@@ -65,5 +83,15 @@ The reader rechecks the listing before every download. A missing, withdrawn, exp
 ## Test an installation
 
 Run `python3 -m unittest discover -s tests` for offline checks. Run `python3 tests/live_stdio.py /absolute/path/to/operandi-mcp` after installing the checkout to exercise the real endpoints, download checksums, cross-page notes and ambiguity handling. The live test uses a temporary empty home and marks its traffic as QA.
+
+## Verify the connection kit
+
+The [2.1.0 release](https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp/releases/tag/v2.1.0) bundles the Python reader, agent skill, VS Code configuration, lookup examples and public endpoint checksums. Verify its GitHub build attestation before extracting it.
+
+```sh
+gh attestation verify operandi-agent-kit-2.1.0.zip --repo ArchieAngelBeWithUs-prog/operandi-mcp --signer-workflow ArchieAngelBeWithUs-prog/operandi-mcp/.github/workflows/agent-kit.yml
+```
+
+This verifies the archive's origin. The included checksums describe a dated snapshot. Recheck availability and edition selection using the current library. Do not rely on withdrawn files.
 
 <!-- mcp-name: cc.operandi/operandi -->

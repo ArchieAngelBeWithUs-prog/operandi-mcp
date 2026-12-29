@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "displayName": "Operandi appliance manuals",
+      "identifier": "urn:air:operandi.cc:operandi:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://api.operandi.cc/mcp/server-card"
+    },
+    {
+      "displayName": "Appliance manual lookup",
+      "identifier": "urn:air:operandi.cc:operandi-manuals:skill",
+      "type": "application/agent-skills+zip",
+      "url": "https://operandi.cc/.well-known/agent-skills/operandi-manuals/skill.zip"
+    }
+  ],
+  "specVersion": "0.9"
+}

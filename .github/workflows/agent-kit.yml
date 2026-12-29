@@ -1,0 +1,25 @@
+name: Verify and attest the agent kit
+on:
+  push:
+    tags: ['v2.1.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s tests -p test_mcp.py
+      - run: python3 -I -B build_agent_kit.py
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: operandi-agent-kit-2.1.0.zip
+          create-storage-record: false

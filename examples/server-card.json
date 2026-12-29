@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "description": "Find appliance manuals by model or PNC. Read page text, tables and footnotes.",
+  "name": "cc.operandi/operandi",
+  "remotes": [
+    {
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "type": "streamable-http",
+      "url": "https://api.operandi.cc/mcp"
+    }
+  ],
+  "title": "Operandi appliance manuals",
+  "version": "2.1.0",
+  "websiteUrl": "https://operandi.cc/docs/agents/"
+}

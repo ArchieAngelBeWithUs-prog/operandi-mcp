@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.operandi/operandi",
-  "description": "Find appliance manuals by model or PNC. Read page text, tables and footnotes over public HTTPS.",
-  "version": "2.0.0",
+  "description": "Find appliance manuals by model or PNC. Read page text, tables and footnotes.",
+  "version": "2.1.0",
   "repository": {
     "url": "https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp",
     "source": "github"
@@ -18,5 +18,11 @@
     }
   ],
   "title": "Operandi appliance manuals",
-  "websiteUrl": "https://operandi.cc/docs/agents/"
+  "websiteUrl": "https://operandi.cc/docs/agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.operandi.cc/mcp"
+    }
+  ]
 }

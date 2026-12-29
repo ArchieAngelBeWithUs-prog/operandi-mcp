@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "operandi": {
+      "type": "http",
+      "url": "https://api.operandi.cc/mcp"
+    }
+  }
+}

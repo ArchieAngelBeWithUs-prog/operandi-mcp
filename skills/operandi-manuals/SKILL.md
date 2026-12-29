@@ -5,7 +5,7 @@ description: Find appliance manuals in Operandi by model or nine-digit product n
 
 # Find an appliance manual
 
-Use public HTTPS GET requests. Send only the model code or product number. Keep serial numbers, photos and personal details out of requests. No credentials or software installation are required.
+Use public HTTPS GET requests or the read-only MCP server at https://api.operandi.cc/mcp. For identification send only the model code or product number. Keep serial numbers, photos and personal details out of requests. No credentials or software installation are required.
 
 ## Match the label
 
@@ -14,6 +14,12 @@ Use public HTTPS GET requests. Send only the model code or product number. Keep 
 - For example, look up the AEG dishwasher by [GU8200A2SNW](https://api.operandi.cc/library/model/GU8200A2SNW.json) or [911484022](https://api.operandi.cc/library/pnc/911484022.json).
 
 Compare each entry in `records` with the supplied `brand`, `model` and `product_number`. A null field means unknown. If matches conflict or remain ambiguous, ask for the missing suffix, PNC or market before selecting a manual. The `listing_locale` describes the manufacturer's website.
+
+## Choose the smallest useful format
+
+- Start with `https://api.operandi.cc/library/model/{uppercase_model}.md` for edition links.
+- With MCP, call `lookup_manual`, select the matching archive digest, then use `find_manual_pages` or `read_manual_page`. Follow table notes and nearby pages. A line search can miss a phrase split across lines.
+- Without ZIP support, fetch [the record index](https://api.operandi.cc/library/records.json) and select `records[archive_sha256]`. Verify its URL, byte count and JSON SHA-256 before reading the matching file. This is the original `manual.json` member. For images use the archive.
 
 ## Report what is available
 
