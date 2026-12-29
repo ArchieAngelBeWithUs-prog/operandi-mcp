@@ -3,6 +3,7 @@
 import argparse
 import http.client
 import json
+import os
 import re
 import time
 from urllib.parse import quote
@@ -15,6 +16,7 @@ def lookup(field, code):
         connection.request("GET", path, headers={
             "User-Agent": "Operandi-Manual-Lookup/1.0 (+https://operandi.cc/docs/)",
             "Accept": "application/json",
+            **({"X-Operandi-Monitor": "1"} if os.environ.get("OPERANDI_MONITOR") == "1" else {}),
         })
         response = connection.getresponse()
         if response.status == 404:
@@ -36,8 +38,8 @@ def main():
         code = code.replace(" ", "")
         if not re.fullmatch(r"[0-9]{9}", code):
             parser.error("Use all nine product number digits, including leading zeros.")
-    if not code:
-        parser.error("Enter a model code.")
+    elif not re.fullmatch(r"[A-Z0-9][A-Z0-9._+-]{1,39}", code):
+        parser.error("Use a full appliance model code.")
 
     try:
         records = lookup("pnc" if args.pnc else "model", code)

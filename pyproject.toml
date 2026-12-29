@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "operandi-mcp"
-version = "1.0.3"
-description = "MCP server — let any LLM agent identify an appliance and pull its grounded, safety-checked, robot-executable operation package from OPERANDI."
+version = "2.0.0"
+description = "Read-only appliance manual lookup over MCP. Find exact models, search page text and follow table footnotes."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Proprietary" }
 authors = [{ name = "OPERANDI" }]
-keywords = ["mcp", "model-context-protocol", "robotics", "appliances", "agents", "embodied-ai", "home-robot"]
-dependencies = []                      # stdlib only — `pip install operandi-mcp` drops into any runtime
+keywords = ["mcp", "model-context-protocol", "robotics", "appliances", "agents", "embodied-ai", "home-robot", "appliance-manuals", "manual-lookup"]
+dependencies = []
 
 [project.scripts]
 operandi-mcp = "operandi_mcp_server:main"
@@ -19,9 +19,10 @@ operandi-mcp = "operandi_mcp_server:main"
 [project.urls]
 Homepage = "https://operandi.cc"
 Documentation = "https://operandi.cc/docs/"
+Source = "https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp"
 
 [tool.hatch.build.targets.wheel]
 include = ["operandi_mcp_server.py"]
 
 [tool.hatch.build.targets.sdist]
-include = ["operandi_mcp_server.py", "README.md", "server.json", "smithery.yaml"]
+include = ["operandi_mcp_server.py", "README.md", "server.json", "smithery.yaml", "lookup_manual.py", "lookup_manual.mjs", "skills/operandi-manuals/SKILL.md", "tests"]

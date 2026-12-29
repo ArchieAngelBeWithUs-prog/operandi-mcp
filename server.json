@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.operandi/operandi",
-  "description": "Grounded, safety-checked appliance operation packages for robots and agents. Zero-config trial.",
-  "version": "1.0.3",
+  "description": "Find appliance manuals by model or PNC. Read page text, tables and footnotes over public HTTPS.",
+  "version": "2.0.0",
   "repository": {
     "url": "https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp",
     "source": "github"
@@ -10,25 +10,13 @@
   "packages": [
     {
       "identifier": "operandi-mcp",
-      "version": "1.0.3",
+      "version": "2.0.0",
       "transport": {
         "type": "stdio"
       },
-      "registryType": "pypi",
-      "environmentVariables": [
-        {
-          "name": "OPERANDI_API_URL",
-          "description": "Base URL of the OPERANDI API (default https://api.operandi.cc; use your hosted URL in prod).",
-          "default": "https://api.operandi.cc",
-          "isRequired": false
-        },
-        {
-          "name": "OPERANDI_API_KEY",
-          "description": "Optional: your OPERANDI key. Leave unset for a zero-config instant trial (the server mints + caches its own key, 2 packages included).",
-          "isRequired": false,
-          "isSecret": true
-        }
-      ]
+      "registryType": "pypi"
     }
-  ]
+  ],
+  "title": "Operandi appliance manuals",
+  "websiteUrl": "https://operandi.cc/docs/agents/"
 }
