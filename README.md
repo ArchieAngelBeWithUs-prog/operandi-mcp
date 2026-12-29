@@ -22,6 +22,28 @@ Discovery links include the [AI catalogue](https://operandi.cc/.well-known/ai-ca
 
 The hosted deployment and connection kit are version 2.1.0. The Python stdio client remains 2.0.0. Both provide the same three tools.
 
+## Appliance manual API by task and edition
+
+A model number can match more than one printed layout. The [Zanussi ZCV69350XA cooker](https://operandi.cc/library/model/ZCV69350XA/) has two listings for product number `948904241`. Both cover setting the minute minder. The November 2018 listing points to page 13 and the June 2019 listing to page 14. `lookup_manual` reports the ambiguity. Check the booklet before choosing a file.
+
+Open a heading below for the exact `read_manual_page` arguments. Each example uses a specific archive. Check the current listing before reusing a saved reference.
+
+| Appliance | Printed heading | Page | Language |
+| --- | --- | ---: | --- |
+| Zanussi ZCV69350XA · 2019 | [SETTING THE MINUTE MINDER](https://operandi.cc/library/model/ZCV69350XA/#task-b32e9a20ddebfa4b11aaff29e5bf777069f8350b00e5063abae4386d96f747b8-14-75) | 14 | en |
+| Zanussi ZCV69350XA · 2018 | [SETTING THE MINUTE MINDER](https://operandi.cc/library/model/ZCV69350XA/#task-1690419da7144e5b508ce7846b019592eb9e21b64af7f43436aa7cc18e2af5af-13-54) | 13 | en |
+| AEG GU8200A2SNW | [9.1 How to adjust the height of the upper basket](https://operandi.cc/library/model/GU8200A2SNW/#task-65c56341e324251fab52540d333ae78bd0b23896a47b900103cddc78394790ed-12-81) | 12 | en |
+| AEG DPE5650W | [3.2 Cleaning the grease filter](https://operandi.cc/library/model/DPE5650W/#task-a97189cb923969a32aacd8a48e082c1bd1f75a0aeea1ac190a3c46e7e179acad-3-25) | 3 | en |
+| Bosch WGB24402IT | [17.3 Pulizia della pompa di scarico](https://operandi.cc/library/model/WGB24402IT/#task-dd2cfe630c42420e6bd3e094e58eee75329dbba09e1208d4b8efa92b0a227614-38-13) | 38 | it |
+| Electrolux ENN3CE18S0 | [4.5 High temperature alarm](https://operandi.cc/library/model/ENN3CE18S0/#task-5cb3e6b43eae0461344680aeef85df6ca145bb2627e7fad4c3c19600fc6dca3a-43-8) | 43 | en |
+| Electrolux EW6T5137AG | [11.6 Cleaning the drum](https://operandi.cc/library/model/EW6T5137AG/#task-1641d58e3f124cec74bdde0ed8ea49413004f505d258a5a69b9984782aa7f4b6-22-34) | 22 | en |
+
+For software that only fetches URLs, start with the [dishwasher Markdown index](https://operandi.cc/library/model/GU8200A2SNW.md). It identifies the original lines where each section starts. Read the surrounding pages, linked tables and warnings in the manual JSON. The ZIP also contains the illustrations.
+
+### Updating a 1.x integration
+
+If a directory still shows `identify_appliance`, `get_operation_package` or an API key field, use the [current server card](https://api.operandi.cc/mcp/server-card) and refresh your client's tool list. The public reader takes a known model or product number. Its three tools are `lookup_manual`, `find_manual_pages` and `read_manual_page`. It needs no credentials.
+
 ## Try a model without installing the server
 
 Use the full model code or nine-digit product number (PNC) on an appliance label. The [AEG GU8200A2SNW dishwasher](https://operandi.cc/library/model/GU8200A2SNW/) has PNC 911484022. [Open its JSON record](https://api.operandi.cc/library/model/GU8200A2SNW.json) or try any of these commands from the repository. No account or API key is required.
@@ -85,6 +107,8 @@ The reader rechecks the listing before every download. A missing, withdrawn, exp
 Run `python3 -m unittest discover -s tests` for offline checks. Run `python3 tests/live_stdio.py /absolute/path/to/operandi-mcp` after installing the checkout to exercise the real endpoints, download checksums, cross-page notes and ambiguity handling. The live test uses a temporary empty home and marks its traffic as QA.
 
 ## Verify the connection kit
+
+To reproduce the published ZIP, run `python3 -I -B build_agent_kit.py` from the [v2.1.0 tag](https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp/tree/v2.1.0). The default branch also contains later documentation.
 
 The [2.1.0 release](https://github.com/ArchieAngelBeWithUs-prog/operandi-mcp/releases/tag/v2.1.0) bundles the Python reader, agent skill, VS Code configuration, lookup examples and public endpoint checksums. Verify its GitHub build attestation before extracting it.
 
